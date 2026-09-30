@@ -5,6 +5,10 @@ import type { Anomaly, Job, ScrapeReport, SourceResult } from './types.js';
 export const REPORT_PATH = path.resolve('src/data/scrape-report.json');
 export const COOLDOWN_THRESHOLD = 3;
 
+export function isSourceCoolingDown(name: string, failures: number, retryNames: string[] = []): boolean {
+  return failures >= COOLDOWN_THRESHOLD && !retryNames.some((retry) => retry.toLowerCase() === name.toLowerCase());
+}
+
 export function loadPreviousReport(): ScrapeReport | null {
   if (!existsSync(REPORT_PATH)) return null;
   try {

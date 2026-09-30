@@ -3,13 +3,30 @@ import { buildStableJobId, decodeEntities, normaliseLocation } from '../../utils
 
 export async function scrapeTeamtailor(source: TeamtailorSource): Promise<Job[]> {
   const rssUrl = `${source.baseUrl}/jobs.rss`;
-  const res = await fetch(rssUrl, {
-    headers: { 'User-Agent': 'ApwideJobBot/1.0' },
-  });
+  let res: Response | undefined;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      res = await fetch(rssUrl, {
+        headers: { 'User-Agent': 'ApwideJobBot/1.0' },
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch (error) {
+      if (attempt === 1) throw error;
+      continue;
+    }
+    // TECHNIA has intermittently returned 400 for the same valid feed request.
+    const retryable = [400, 408, 429].includes(res.status) || res.status >= 500;
+    if (!retryable || attempt === 1) break;
+    await res.body?.cancel();
+  }
 
-  if (!res.ok) throw new Error(`Teamtailor ${source.baseUrl}: HTTP ${res.status}`);
+  if (!res?.ok) throw new Error(`Teamtailor ${source.baseUrl}: HTTP ${res?.status}`);
 
   const xml = await res.text();
+  if (!/<rss\b/i.test(xml) || !/<channel\b/i.test(xml)) {
+    throw new Error(`Teamtailor ${source.baseUrl}: expected an RSS feed`);
+  }
   const now = new Date().toISOString();
 
   // Extract <item> blocks

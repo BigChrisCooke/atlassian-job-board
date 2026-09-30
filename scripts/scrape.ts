@@ -57,7 +57,7 @@ import {
   WORKDAY_SOURCES,
 } from './sources/index.js';
 import {
-  COOLDOWN_THRESHOLD,
+  isSourceCoolingDown,
   REPORT_PATH,
   buildReport,
   loadPreviousReport,
@@ -73,6 +73,11 @@ const onlyNext = onlyArg === '--only' ? process.argv[process.argv.indexOf('--onl
 const onlyRaw = onlyArg?.startsWith('--only=') ? onlyArg.slice(7) : onlyNext;
 const onlyFilters: string[] = onlyRaw ? onlyRaw.split(',').map((s) => s.trim().toLowerCase()) : [];
 const filterMode = onlyFilters.length > 0;
+
+// Explicit recovery after verifying a repaired source, e.g. --retry-cooldown=Softgile.
+// Exact names only: the usual cooldown remains in force for all other sources.
+const retryCooldownNames = (process.argv.find((arg) => arg.startsWith('--retry-cooldown='))?.split('=')[1] ?? '')
+  .split(',').map((name) => name.trim()).filter(Boolean);
 
 function matches(name: string): boolean {
   if (!filterMode) return true;
@@ -104,7 +109,7 @@ async function main() {
     const prevCount = prev?.count;
     const consecutiveFailures = prev?.consecutiveFailures ?? 0;
 
-    if (consecutiveFailures >= COOLDOWN_THRESHOLD) {
+    if (isSourceCoolingDown(source.name, consecutiveFailures, retryCooldownNames)) {
       console.log(`  ${source.name}... skipped (cooldown after ${consecutiveFailures} failures)`);
       sourceResults.push({
         name: source.name,

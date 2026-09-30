@@ -10,6 +10,7 @@ Live at **https://jobs.apwide.com** (deployed on Vercel, auto-deploys on push to
 | `npm run dev` | Start local dev server |
 | `npm run build` | Build the static site |
 | `npm run scrape` | Run all scrapers, update `src/data/jobs.json` |
+| `npm run scrape -- --retry-cooldown=Softgile` | Run all sources and explicitly retry the named repaired source despite its cooldown. Names must match exactly (case-insensitive). |
 | `npm run discover-partners` | One-time crawl of partnerdirectory.atlassian.com → `src/data/candidate-partners.json` (gitignored). Use to find new partners to wire into the weekly scrape. |
 | `npx playwright install chromium --with-deps` | Install browser for Playwright scrapers (needed before `npm run scrape` on a fresh machine) |
 
@@ -226,6 +227,10 @@ If a free option doesn't exist for a given task, say so explicitly before recomm
 - This is the Apwide community job board, not the Togetha brand
 
 ## Key decisions
+
+- XALT's redesigned careers page uses job URL slugs; its six migrated roles retain their old IDs so `firstSeen` and deduplication survive the move.
+- Softgile is scraped from its current DOU company vacancies page; its former `/en/vakansiyi/` page returns 404. A count check flags incomplete results instead of silently dropping jobs.
+- Teamtailor requests retry once after a network error or HTTP 400/408/429/5xx; permanent errors such as 404 are not retried.
 
 - `locationNormalised` was changed from `string` to `string[]` — always handle both for backward compat
 - Jobs are kept for 7 days after last seen (grace period) to handle scraper flakiness
