@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-09-30T13:20:19.181Z",
-  "durationMs": 363270,
-  "totalFresh": 349,
-  "totalActive": 349,
-  "prevTotalActive": 340,
+  "generatedAt": "2026-10-05T08:29:37.640Z",
+  "durationMs": 291862,
+  "totalFresh": 342,
+  "totalActive": 342,
+  "prevTotalActive": 349,
   "sources": [
     {
       "name": "Cprime",
       "group": "Lever",
       "count": 19,
       "prevCount": 19,
-      "durationMs": 2106,
+      "durationMs": 748,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -19,16 +19,16 @@
       "group": "Lever",
       "count": 10,
       "prevCount": 10,
-      "durationMs": 811,
+      "durationMs": 169,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Valiantys",
       "group": "Lever",
-      "count": 15,
+      "count": 14,
       "prevCount": 15,
-      "durationMs": 444,
+      "durationMs": 382,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -37,25 +37,25 @@
       "group": "Lever",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 4717,
+      "durationMs": 94,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Tempo",
       "group": "Ashby",
-      "count": 19,
+      "count": 18,
       "prevCount": 19,
-      "durationMs": 3758,
+      "durationMs": 1546,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Rewind",
       "group": "Ashby",
-      "count": 3,
+      "count": 2,
       "prevCount": 3,
-      "durationMs": 747,
+      "durationMs": 320,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -64,7 +64,7 @@
       "group": "Ashby",
       "count": 1,
       "prevCount": 1,
-      "durationMs": 716,
+      "durationMs": 340,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -73,25 +73,25 @@
       "group": "Greenhouse",
       "count": 22,
       "prevCount": 22,
-      "durationMs": 728,
+      "durationMs": 242,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "SmartBear",
       "group": "Greenhouse",
-      "count": 19,
+      "count": 21,
       "prevCount": 19,
-      "durationMs": 230,
+      "durationMs": 29,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Modus Create",
       "group": "Greenhouse",
-      "count": 27,
+      "count": 28,
       "prevCount": 27,
-      "durationMs": 639,
+      "durationMs": 36,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -100,7 +100,7 @@
       "group": "Greenhouse",
       "count": 27,
       "prevCount": 27,
-      "durationMs": 234,
+      "durationMs": 29,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -109,7 +109,7 @@
       "group": "Greenhouse",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 845,
+      "durationMs": 45,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -118,7 +118,7 @@
       "group": "Greenhouse",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 256,
+      "durationMs": 31,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -127,7 +127,7 @@
       "group": "Greenhouse",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 809,
+      "durationMs": 35,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -136,25 +136,25 @@
       "group": "Greenhouse",
       "count": 1,
       "prevCount": 1,
-      "durationMs": 235,
+      "durationMs": 30,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Adaptavist",
       "group": "SmartRecruiters",
-      "count": 29,
+      "count": 30,
       "prevCount": 29,
-      "durationMs": 847,
+      "durationMs": 559,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Devoteam",
       "group": "SmartRecruiters",
-      "count": 18,
+      "count": 17,
       "prevCount": 18,
-      "durationMs": 791,
+      "durationMs": 1197,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -163,7 +163,7 @@
       "group": "SmartRecruiters",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 727,
+      "durationMs": 1034,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -172,7 +172,7 @@
       "group": "SmartRecruiters",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 765,
+      "durationMs": 1061,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -181,7 +181,7 @@
       "group": "SmartRecruiters",
       "count": 3,
       "prevCount": 3,
-      "durationMs": 924,
+      "durationMs": 1153,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -190,7 +190,7 @@
       "group": "SmartRecruiters",
       "count": 3,
       "prevCount": 3,
-      "durationMs": 926,
+      "durationMs": 1314,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -199,7 +199,7 @@
       "group": "SmartRecruiters",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 823,
+      "durationMs": 1086,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -208,7 +208,7 @@
       "group": "SmartRecruiters",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 797,
+      "durationMs": 1016,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -217,7 +217,7 @@
       "group": "SmartRecruiters",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 751,
+      "durationMs": 1067,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -226,7 +226,7 @@
       "group": "SmartRecruiters",
       "count": 1,
       "prevCount": 1,
-      "durationMs": 823,
+      "durationMs": 1108,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -235,7 +235,7 @@
       "group": "SmartRecruiters",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 809,
+      "durationMs": 1043,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -244,7 +244,7 @@
       "group": "Teamtailor",
       "count": 5,
       "prevCount": 5,
-      "durationMs": 369,
+      "durationMs": 177,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -253,7 +253,7 @@
       "group": "Teamtailor",
       "count": 1,
       "prevCount": 1,
-      "durationMs": 683,
+      "durationMs": 169,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -262,7 +262,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1913,
+      "durationMs": 1259,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -271,7 +271,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1906,
+      "durationMs": 858,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -280,7 +280,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1247,
+      "durationMs": 582,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -289,7 +289,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 57,
+      "durationMs": 231,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -298,7 +298,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 412,
+      "durationMs": 186,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -307,7 +307,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 38,
+      "durationMs": 522,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -316,7 +316,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 544,
+      "durationMs": 176,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -325,7 +325,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 43,
+      "durationMs": 492,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -334,7 +334,7 @@
       "group": "Teamtailor",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1522,
+      "durationMs": 161,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -343,7 +343,7 @@
       "group": "Personio",
       "count": 1,
       "prevCount": 1,
-      "durationMs": 674,
+      "durationMs": 693,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -352,7 +352,7 @@
       "group": "Personio",
       "count": 4,
       "prevCount": 4,
-      "durationMs": 825,
+      "durationMs": 902,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -361,7 +361,7 @@
       "group": "Personio",
       "count": 2,
       "prevCount": 2,
-      "durationMs": 1361,
+      "durationMs": 856,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -370,7 +370,7 @@
       "group": "Personio",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 721,
+      "durationMs": 535,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -379,16 +379,16 @@
       "group": "Personio",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1456,
+      "durationMs": 558,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Isos Technology",
       "group": "BambooHR",
-      "count": 6,
+      "count": 5,
       "prevCount": 6,
-      "durationMs": 1563,
+      "durationMs": 329,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -397,7 +397,7 @@
       "group": "Workable",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 397,
+      "durationMs": 77,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -406,7 +406,7 @@
       "group": "Workable",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 306,
+      "durationMs": 42,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -415,7 +415,7 @@
       "group": "Workable",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 324,
+      "durationMs": 37,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -424,7 +424,7 @@
       "group": "Workable",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 323,
+      "durationMs": 38,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -433,7 +433,7 @@
       "group": "Workable",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 310,
+      "durationMs": 67,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -442,7 +442,7 @@
       "group": "JOIN",
       "count": 3,
       "prevCount": 3,
-      "durationMs": 353,
+      "durationMs": 138,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -451,7 +451,7 @@
       "group": "JOIN",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 373,
+      "durationMs": 249,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -460,7 +460,7 @@
       "group": "JOIN",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 29,
+      "durationMs": 25,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -469,7 +469,7 @@
       "group": "Breezy HR",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 398,
+      "durationMs": 144,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -478,7 +478,7 @@
       "group": "Workday",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 8418,
+      "durationMs": 4635,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -487,25 +487,25 @@
       "group": "Custom",
       "count": 10,
       "prevCount": 10,
-      "durationMs": 1093,
+      "durationMs": 646,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Seibert Group",
       "group": "Custom",
-      "count": 3,
+      "count": 4,
       "prevCount": 3,
-      "durationMs": 1540,
+      "durationMs": 610,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Deviniti",
       "group": "Custom",
-      "count": 2,
+      "count": 1,
       "prevCount": 2,
-      "durationMs": 2230,
+      "durationMs": 843,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -514,7 +514,7 @@
       "group": "Custom",
       "count": 3,
       "prevCount": 3,
-      "durationMs": 2368,
+      "durationMs": 1072,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -523,7 +523,7 @@
       "group": "Custom",
       "count": 3,
       "prevCount": 3,
-      "durationMs": 365,
+      "durationMs": 86,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -532,7 +532,7 @@
       "group": "Custom",
       "count": 3,
       "prevCount": 3,
-      "durationMs": 1643,
+      "durationMs": 1199,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -541,7 +541,7 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1392,
+      "durationMs": 116,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -550,7 +550,7 @@
       "group": "Custom",
       "count": 14,
       "prevCount": 14,
-      "durationMs": 1973,
+      "durationMs": 1670,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -559,7 +559,7 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1325,
+      "durationMs": 420,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -568,16 +568,16 @@
       "group": "Custom",
       "count": 1,
       "prevCount": 1,
-      "durationMs": 1212,
+      "durationMs": 491,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Softgile",
       "group": "Custom",
-      "count": 3,
-      "prevCount": 0,
-      "durationMs": 303,
+      "count": 1,
+      "prevCount": 3,
+      "durationMs": 269,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -586,16 +586,16 @@
       "group": "Custom",
       "count": 1,
       "prevCount": 1,
-      "durationMs": 1442,
+      "durationMs": 1057,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "e-core",
       "group": "Custom",
-      "count": 17,
+      "count": 16,
       "prevCount": 17,
-      "durationMs": 1816,
+      "durationMs": 533,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -604,7 +604,7 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 3131,
+      "durationMs": 715,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -613,7 +613,7 @@
       "group": "Custom",
       "count": 1,
       "prevCount": 1,
-      "durationMs": 237,
+      "durationMs": 233,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -622,7 +622,7 @@
       "group": "Custom",
       "count": 10,
       "prevCount": 10,
-      "durationMs": 70518,
+      "durationMs": 66250,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -631,16 +631,16 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 5331,
+      "durationMs": 1541,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "Decadis",
       "group": "Custom",
-      "count": 4,
+      "count": 6,
       "prevCount": 4,
-      "durationMs": 732,
+      "durationMs": 372,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -649,7 +649,7 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1805,
+      "durationMs": 1202,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -658,7 +658,7 @@
       "group": "Custom",
       "count": 10,
       "prevCount": 10,
-      "durationMs": 47313,
+      "durationMs": 28619,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -666,8 +666,8 @@
       "name": "XALT",
       "group": "Custom",
       "count": 6,
-      "prevCount": 0,
-      "durationMs": 16031,
+      "prevCount": 6,
+      "durationMs": 19874,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -676,7 +676,7 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1608,
+      "durationMs": 160,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -685,7 +685,7 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1437,
+      "durationMs": 717,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -694,7 +694,7 @@
       "group": "Custom",
       "count": 4,
       "prevCount": 4,
-      "durationMs": 352,
+      "durationMs": 704,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -703,7 +703,7 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1029,
+      "durationMs": 468,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -712,7 +712,7 @@
       "group": "Custom",
       "count": 2,
       "prevCount": 2,
-      "durationMs": 1337,
+      "durationMs": 311,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -721,16 +721,16 @@
       "group": "Custom",
       "count": 6,
       "prevCount": 6,
-      "durationMs": 1167,
+      "durationMs": 235,
       "status": "ok",
       "consecutiveFailures": 0
     },
     {
       "name": "PMOBytes",
       "group": "Custom",
-      "count": 5,
+      "count": 0,
       "prevCount": 5,
-      "durationMs": 1487,
+      "durationMs": 126,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -739,7 +739,7 @@
       "group": "Custom",
       "count": 0,
       "prevCount": 0,
-      "durationMs": 1778,
+      "durationMs": 450,
       "status": "ok",
       "consecutiveFailures": 0
     },
@@ -748,11 +748,19 @@
       "group": "Custom",
       "count": 2,
       "prevCount": 2,
-      "durationMs": 11296,
+      "durationMs": 6447,
       "status": "ok",
       "consecutiveFailures": 0
     }
   ],
-  "anomalies": [],
+  "anomalies": [
+    {
+      "source": "PMOBytes",
+      "kind": "silent_zero",
+      "message": "PMOBytes returned 0 jobs but had 5 last run — the scraper may have silently broken (HTML changed, selectors stale, soft block). Worth verifying.",
+      "count": 0,
+      "prevCount": 5
+    }
+  ],
   "duplicateIds": []
 }
