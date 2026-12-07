@@ -53,6 +53,12 @@ export async function scrapeSii(): Promise<Job[]> {
     try {
       await page.waitForSelector('a[href*="/en/job-ads/id/"]', { timeout: 30_000 });
     } catch {
+      // Since Dec 2026 sii.pl serves a site-wide Cloudflare challenge to
+      // headless browsers. Report that as a failure, not a silent zero.
+      const bodyText = await page.evaluate(() => document.body?.innerText ?? '');
+      if (/performing security verification|just a moment|verify you are (not a bot|human)|you have been blocked/i.test(bodyText)) {
+        throw new Error('Sii Poland: blocked by Cloudflare bot challenge');
+      }
       console.warn('Sii Poland: no job cards rendered — returning empty');
       return [];
     }

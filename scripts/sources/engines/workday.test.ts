@@ -177,8 +177,34 @@ test('retries a transient Workday detail server error once', async () => {
     site: 'Careers',
     name: 'Example',
     searchTerms: ['Atlassian'],
-  }, fetcher);
+  }, fetcher, 0);
 
   assert.equal(detailAttempts, 2);
   assert.equal(jobs.length, 1);
+});
+
+test('retries a rate-limited Workday search (HTTP 429) before giving up', async () => {
+  const { scrapeWorkday } = await import('./workday.js');
+  let searchAttempts = 0;
+  const fetcher: typeof fetch = async (_input, init) => {
+    if (init?.method === 'POST') {
+      searchAttempts += 1;
+      if (searchAttempts < 3) return new Response('', { status: 429 });
+      return Response.json({ total: 0, jobPostings: [] });
+    }
+    throw new Error('no detail request expected');
+  };
+  const source = {
+    baseUrl: 'https://example.wd1.myworkdayjobs.com',
+    tenant: 'example',
+    site: 'Careers',
+    name: 'Example',
+    searchTerms: ['Atlassian'],
+  };
+
+  assert.deepEqual(await scrapeWorkday(source, fetcher, 0), []);
+  assert.equal(searchAttempts, 3);
+
+  searchAttempts = -10; // always 429
+  await assert.rejects(scrapeWorkday(source, fetcher, 0), /Example: Workday search HTTP 429/);
 });

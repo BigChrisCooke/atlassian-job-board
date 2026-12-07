@@ -29,19 +29,32 @@ interface WorkdayDetailResponse {
 
 const USER_AGENT = 'Mozilla/5.0 (compatible; ApwideJobBot/1.0)';
 
+// Workday occasionally answers CI runners with 429 (seen 2026-12-07) or a
+// transient 5xx. Retry those a couple of times, honouring Retry-After (capped).
+const MAX_RETRIES = 2;
+
 async function fetchWithServerRetry(
   fetcher: typeof fetch,
   input: string,
-  init?: RequestInit,
+  init: RequestInit | undefined,
+  retryDelayMs: number,
 ): Promise<Response> {
-  const response = await fetcher(input, init);
-  if (response.status < 500) return response;
-  return fetcher(input, init);
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetcher(input, init);
+    const retryable = response.status === 429 || response.status >= 500;
+    if (!retryable || attempt >= MAX_RETRIES) return response;
+    const retryAfter = Number(response.headers.get('retry-after'));
+    const wait = Number.isFinite(retryAfter) && retryAfter > 0
+      ? Math.min(retryAfter * 1000, 15_000)
+      : retryDelayMs * (attempt + 1);
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+  }
 }
 
 export async function scrapeWorkday(
   source: WorkdaySource,
   fetcher: typeof fetch = fetch,
+  retryDelayMs = 3000,
 ): Promise<Job[]> {
   const apiRoot = `${source.baseUrl.replace(/\/$/, '')}/wday/cxs/${source.tenant}/${source.site}`;
   const postings = new Map<string, WorkdaySearchPosting>();
@@ -62,7 +75,7 @@ export async function scrapeWorkday(
           offset,
           searchText,
         }),
-      });
+      }, retryDelayMs);
 
       if (!response.ok) {
         throw new Error(`${source.name}: Workday search HTTP ${response.status}`);
@@ -85,7 +98,7 @@ export async function scrapeWorkday(
   for (const posting of postings.values()) {
     const response = await fetchWithServerRetry(fetcher, `${apiRoot}${posting.externalPath}`, {
       headers: { 'User-Agent': USER_AGENT },
-    });
+    }, retryDelayMs);
 
     if (response.status === 404 || response.status === 410) continue;
     if (!response.ok) {

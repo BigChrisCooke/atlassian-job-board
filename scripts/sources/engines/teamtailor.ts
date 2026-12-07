@@ -1,8 +1,12 @@
 import type { Job, TeamtailorSource } from '../../types.js';
 import { buildStableJobId, decodeEntities, normaliseLocation } from '../../utils/normalise.js';
 
-export async function scrapeTeamtailor(source: TeamtailorSource): Promise<Job[]> {
-  const rssUrl = `${source.baseUrl}/jobs.rss`;
+// Teamtailor's RSS feed returns at most 100 items per request; larger boards
+// need `?offset=` paging (knowmad mood's Atlassian roles sat past item 100).
+const PAGE_SIZE = 100;
+const MAX_PAGES = 10;
+
+async function fetchFeed(source: TeamtailorSource, rssUrl: string): Promise<string> {
   let res: Response | undefined;
   for (let attempt = 0; attempt < 2; attempt++) {
     if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1500));
@@ -27,10 +31,28 @@ export async function scrapeTeamtailor(source: TeamtailorSource): Promise<Job[]>
   if (!/<rss\b/i.test(xml) || !/<channel\b/i.test(xml)) {
     throw new Error(`Teamtailor ${source.baseUrl}: expected an RSS feed`);
   }
-  const now = new Date().toISOString();
+  return xml;
+}
 
-  // Extract <item> blocks
-  const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
+export async function scrapeTeamtailor(source: TeamtailorSource): Promise<Job[]> {
+  const items: string[] = [];
+  const seenLinks = new Set<string>();
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const offset = page * PAGE_SIZE;
+    const rssUrl = `${source.baseUrl}/jobs.rss${offset ? `?offset=${offset}` : ''}`;
+    const pageItems = (await fetchFeed(source, rssUrl)).match(/<item>[\s\S]*?<\/item>/g) ?? [];
+    let added = 0;
+    for (const item of pageItems) {
+      const link = item.match(/<link>(.*?)<\/link>/)?.[1] ?? item;
+      if (seenLinks.has(link)) continue;
+      seenLinks.add(link);
+      items.push(item);
+      added++;
+    }
+    // Stop on a short page, or if the feed ignores `offset` and repeats itself.
+    if (pageItems.length < PAGE_SIZE || added === 0) break;
+  }
+  const now = new Date().toISOString();
 
   return items.flatMap((item) => {
     const rawTitle = item.match(/<title><!\[CDATA\[(.*?)\]\]><\/title>/)?.[1]
