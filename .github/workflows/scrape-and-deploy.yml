@@ -79,6 +79,34 @@ jobs:
               --body-file /tmp/issue-body.md
           fi
 
+      # Alarm for the workflow itself breaking (e.g. Nov 2026: the runner image
+      # changed and Playwright couldn't install, so nothing scraped for 5 weeks
+      # and the anomaly step above never ran). Runs only when an earlier step
+      # failed. Reuses one open issue per outage: comments instead of
+      # opening a duplicate every Monday.
+      - name: Open issue if the workflow failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          DATE=$(date -u +"%Y-%m-%d")
+          TITLE_PREFIX="Scrape workflow failed"
+          BODY="The **${{ github.workflow }}** run on $DATE (${{ github.event_name }}) failed, so the job board was **not** refreshed.
+
+          Failed run and logs: $RUN_URL
+
+          Check which step failed. If it's an install/setup step, nothing was scraped and the board data is now a week older. Close this issue once a run succeeds."
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "\"$TITLE_PREFIX\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "$TITLE_PREFIX ($DATE) — job board not refreshed" \
+              --body "$BODY"
+          fi
+
       # Netlify paused — re-enable when plan upgraded or credits resume
       # - name: Trigger Netlify deploy
       #   run: curl -s -X POST "${{ secrets.NETLIFY_BUILD_HOOK }}"

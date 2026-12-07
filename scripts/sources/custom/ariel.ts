@@ -18,8 +18,7 @@ export async function scrapeAriel(): Promise<Job[]> {
   });
 
   if (!res.ok) {
-    console.warn(`Ariel Partners: HTTP ${res.status} — returning empty`);
-    return [];
+    throw new Error(`Ariel Partners: HTTP ${res.status}`);
   }
 
   const html = await res.text();

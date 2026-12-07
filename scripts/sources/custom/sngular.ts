@@ -16,8 +16,7 @@ export async function scrapeSngular(): Promise<Job[]> {
   });
 
   if (!res.ok) {
-    console.warn(`Sngular: HTTP ${res.status} — returning empty`);
-    return [];
+    throw new Error(`Sngular: HTTP ${res.status}`);
   }
 
   const html = await res.text();

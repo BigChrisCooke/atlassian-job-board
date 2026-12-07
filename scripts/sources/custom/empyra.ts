@@ -26,8 +26,7 @@ export async function scrapeEmpyra(): Promise<Job[]> {
   });
 
   if (!res.ok) {
-    console.warn(`Empyra: HTTP ${res.status} — returning empty`);
-    return [];
+    throw new Error(`Empyra: HTTP ${res.status}`);
   }
 
   const data = (await res.json()) as KekaJob[];

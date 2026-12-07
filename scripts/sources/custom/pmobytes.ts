@@ -16,12 +16,14 @@ export async function scrapePmobytes(): Promise<Job[]> {
     headers: { 'User-Agent': 'ApwideJobBot/1.0' },
   });
 
-  if (!res.ok) {
-    console.warn(`PMOBytes: HTTP ${res.status} — returning empty`);
-    return [];
-  }
+  // Fail loudly: from 2026-10-05 CI silently got 0 here while the feed still
+  // listed 5 roles, which hid the outage behind a one-off silent_zero alert.
+  if (!res.ok) throw new Error(`PMOBytes: HTTP ${res.status}`);
 
   const xml = await res.text();
+  if (!/<rss\b/i.test(xml) || !/<channel\b/i.test(xml)) {
+    throw new Error('PMOBytes: expected an RSS feed (blocked or redesigned?)');
+  }
   const now = new Date().toISOString();
 
   const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];

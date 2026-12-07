@@ -40,8 +40,7 @@ export async function scrapeParseq(): Promise<Job[]> {
   });
 
   if (!res.ok) {
-    console.warn(`Parseq: HTTP ${res.status} — returning empty`);
-    return [];
+    throw new Error(`Parseq: HTTP ${res.status}`);
   }
 
   let items: WPJobListing[];
@@ -50,8 +49,7 @@ export async function scrapeParseq(): Promise<Job[]> {
   } catch {
     // WP site occasionally serves an HTML WAF challenge page with a 200
     // status instead of JSON — treat as a transient blip, not a hard failure.
-    console.warn('Parseq: response was not valid JSON (likely a WAF challenge page) — returning empty');
-    return [];
+    throw new Error('Parseq: response was not valid JSON (likely a WAF challenge page)');
   }
   const now = new Date().toISOString();
 

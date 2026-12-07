@@ -22,7 +22,7 @@ const CAREERS_URL = 'https://sii.pl/en/job-ads/all/all/atlassian/';
 
 const ATLASSIAN_TITLE_FILTER = /atlassian|jira|confluence|bitbucket/i;
 
-interface RawCard {
+export interface SiiRawCard {
   href: string;
   title: string;
   seniority: string;
@@ -81,57 +81,62 @@ export async function scrapeSii(): Promise<Job[]> {
         location: ((a.querySelector('.js-locations') as HTMLElement | null)?.innerText ?? '')
           .replace(/\s+/g, ' ').trim(),
       }))
-    )) as RawCard[];
+    )) as SiiRawCard[];
 
-    const now = new Date().toISOString();
-    const seen = new Set<string>();
-    const jobs: Job[] = [];
-
-    for (const card of raw) {
-      // /en/job-ads/id/{numericId}/{slug}/
-      const idMatch = card.href.match(/\/job-ads\/id\/(\d+)\//);
-      if (!idMatch) continue;
-      const sourceId = idMatch[1];
-      if (seen.has(sourceId)) continue;
-
-      const title = decodeEntities(card.title);
-      if (!title) continue;
-      if (!ATLASSIAN_TITLE_FILTER.test(title)) continue;
-
-      seen.add(sourceId);
-
-      // The board renders these as comma-separated lists ("Remote, Hybrid,
-      // Office") and leaves a trailing separator on the last item.
-      const tidy = (s: string) => s.replace(/[,\s]+$/, '').trim();
-
-      // "Multiple locations" is the board's placeholder for a role open in
-      // several offices — it carries no geography, so fall back to the country.
-      const cardLocation = tidy(card.location);
-      const rawLocation = /multiple locations/i.test(cardLocation) ? 'Poland' : cardLocation;
-      const workMode = tidy(card.workMode);
-      const location = [rawLocation, workMode].filter(Boolean).join(' · ');
-
-      jobs.push({
-        id: buildStableJobId('sii', sourceId),
-        sourceId,
-        source: 'Sii Poland',
-        title,
-        company: 'Sii Poland',
-        location,
-        // Always normalise against the country: this is the Polish entity, and
-        // the board writes city names without diacritics ("Wroclaw"), which the
-        // shared normaliser only matches in their accented form ("wrocław").
-        locationNormalised: normaliseLocation(`${rawLocation} ${workMode} Poland`),
-        type: tidy(card.seniority) || undefined,
-        url: card.href,
-        firstSeen: now,
-        lastSeen: now,
-        isActive: true,
-      });
-    }
-
-    return jobs;
+    return siiCardsToJobs(raw);
   } finally {
     await browser.close();
   }
+}
+
+// Exported so a human-assisted read of the board (when sii.pl's Cloudflare
+// challenge blocks headless Chromium) goes through the exact same mapping.
+export function siiCardsToJobs(raw: SiiRawCard[], now = new Date().toISOString()): Job[] {
+  const seen = new Set<string>();
+  const jobs: Job[] = [];
+
+  for (const card of raw) {
+    // /en/job-ads/id/{numericId}/{slug}/
+    const idMatch = card.href.match(/\/job-ads\/id\/(\d+)\//);
+    if (!idMatch) continue;
+    const sourceId = idMatch[1];
+    if (seen.has(sourceId)) continue;
+
+    const title = decodeEntities(card.title);
+    if (!title) continue;
+    if (!ATLASSIAN_TITLE_FILTER.test(title)) continue;
+
+    seen.add(sourceId);
+
+    // The board renders these as comma-separated lists ("Remote, Hybrid,
+    // Office") and leaves a trailing separator on the last item.
+    const tidy = (s: string) => s.replace(/[,\s]+$/, '').trim();
+
+    // "Multiple locations" is the board's placeholder for a role open in
+    // several offices — it carries no geography, so fall back to the country.
+    const cardLocation = tidy(card.location);
+    const rawLocation = /multiple locations/i.test(cardLocation) ? 'Poland' : cardLocation;
+    const workMode = tidy(card.workMode);
+    const location = [rawLocation, workMode].filter(Boolean).join(' · ');
+
+    jobs.push({
+      id: buildStableJobId('sii', sourceId),
+      sourceId,
+      source: 'Sii Poland',
+      title,
+      company: 'Sii Poland',
+      location,
+      // Always normalise against the country: this is the Polish entity, and
+      // the board writes city names without diacritics ("Wroclaw"), which the
+      // shared normaliser only matches in their accented form ("wrocław").
+      locationNormalised: normaliseLocation(`${rawLocation} ${workMode} Poland`),
+      type: tidy(card.seniority) || undefined,
+      url: card.href,
+      firstSeen: now,
+      lastSeen: now,
+      isActive: true,
+    });
+  }
+
+  return jobs;
 }
