@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned: Playwright 1.59 does not support ubuntu-latest (26.04), see #62
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:

@@ -7,7 +7,7 @@ on:
 
 jobs:
   scrape-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned: Playwright 1.59 does not support ubuntu-latest (26.04), see #62
     # `models: read` lets the scraper call GitHub Models for the optional
     # plain-English anomaly synthesis. Free for personal accounts.
     permissions:
